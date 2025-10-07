@@ -1,0 +1,2 @@
+El archivo panel-script.js solo funciona con home. No pude hacer que funcionara con el resto y decidi hacer los scripts locales
+El archivo menu2 es el que se ejecuta, menu fue una prueba que termino medianamente mal y dejo de funcionar a mitad del desarrollo

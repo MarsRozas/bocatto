@@ -1,0 +1,562 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bocatto - Menú</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f4f4f4;
+            color: #333;
+        }
+
+        header {
+            background-color: #333;
+            color: white;
+            padding: 10px 0;
+            text-align: center;
+        }
+
+        header h1 {
+            margin-bottom: 5px;
+        }
+
+        nav a {
+            color: white;
+            margin: 0 15px;
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        nav a:hover {
+            text-decoration: underline;
+        }
+
+        .menu-section {
+            padding: 20px;
+            max-width: 1200px;
+            margin: auto;
+        }
+
+        .menu-section h2 {
+            text-align: center;
+            margin-bottom: 20px;
+            font-size: 2.5rem;
+        }
+
+        .menu-item {
+            background-color: white;
+            border-radius: 8px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+            margin-bottom: 20px;
+            padding: 15px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .menu-item h3 {
+            margin-bottom: 5px;
+        }
+
+        .menu-item p {
+            margin-bottom: 10px;
+        }
+
+        .menu-item .price {
+            font-weight: bold;
+            font-size: 1.2rem;
+        }
+
+        /* Botones header */
+    .header-buttons {
+        position: absolute;
+        top: 20px;
+        width: 100%;
+        display: flex;
+        justify-content: space-between;
+        padding: 0 20px;
+        z-index: 100;
+        }
+
+    .header-btn {
+        padding: 10px 20px;
+        background: rgba(255, 255, 255, 0.2);
+        color: white;
+        text-decoration: none;
+        border-radius: 5px;
+        border: 1px solid rgba(255, 255, 255, 0.3);
+        transition: all 0.3s ease;
+        backdrop-filter: blur(10px);
+        font-weight: bold;
+        }
+
+    .header-btn:hover {
+        background: rgba(255, 255, 255, 0.3);
+        transform: translateY(-2px);
+        }
+
+/* Paneles laterales */
+    .side-panel {
+        position: fixed;
+        top: 0;
+        right: -400px;
+        width: 400px;
+        height: 100vh;
+        background: white;
+        box-shadow: -5px 0 15px rgba(0,0,0,0.1);
+        transition: right 0.3s ease;
+        z-index: 1000;
+    }
+
+    .side-panel.active {
+        right: 0;
+    }
+
+    .panel-content {
+        padding: 40px 30px;
+        position: relative;
+    }
+
+    .close-btn {
+        position: absolute;
+        top: 15px;
+        right: 20px;
+        background: none;
+        border: none;
+        font-size: 2rem;
+        cursor: pointer;
+        color: #666;
+    }
+
+    .panel-overlay {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background: rgba(0,0,0,0.5);
+        opacity: 0;
+        visibility: hidden;
+        transition: all 0.3s ease;
+        z-index: 999;
+    }
+
+    .panel-overlay.active {
+        opacity: 1;
+        visibility: visible;
+    }
+
+/* Estilos para formularios en paneles */
+    .side-panel input {
+        width: 100%;
+        padding: 12px;
+        margin: 10px 0;
+        border: 1px solid #ddd;
+        border-radius: 5px;
+        font-size: 1rem;
+    }
+
+    .side-panel button[type="submit"] {
+        width: 100%;
+        padding: 12px;
+        background: #333;
+        color: white;
+        border: none;
+        border-radius: 5px;
+        cursor: pointer;
+        font-size: 1rem;
+        margin-top: 10px;
+    }
+
+    .side-panel button[type="submit"]:hover {
+        background: #555;
+    }
+
+    .side-panel h3 {
+        margin-bottom: 20px;
+        color: #333;
+    }
+
+    .cart-items {
+        min-height: 200px;
+    }
+
+        /* Botones de agregar */
+    .item-actions {
+        display: flex;
+        flex-direction: column;
+        align-items: flex-end;
+        gap: 10px;
+    }
+
+    .add-btn {
+        padding: 10px 20px;
+        background: #28a745;
+        color: white;
+        border: none;
+        border-radius: 5px;
+        cursor: pointer;
+        font-weight: bold;
+        transition: all 0.3s ease;
+    }
+
+    .add-btn:hover {
+        background: #218838;
+        transform: translateY(-2px);
+    }
+
+        /* Modal de personalización - CORREGIDO */
+    .customization-modal {
+        display: none;
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background: rgba(0,0,0,0.5);
+        z-index: 3000; /* Aumentado para que esté por encima de todo */
+        justify-content: center;
+        align-items: center;
+    }
+
+    .customization-modal.active {
+        display: flex;
+    }
+
+    .customization-content {
+        background: white;
+        padding: 30px;
+        border-radius: 10px;
+        width: 90%;
+        max-width: 500px;
+        max-height: 80vh;
+        overflow-y: auto;
+        position: relative; /* Asegurar posición relativa */
+        z-index: 3001; /* Mayor que el modal */
+    }
+
+    .customization-header {
+        display: flex;
+        justify-content: space-between; /* Corregido "between" a "space-between" */
+        align-items: center;
+        margin-bottom: 20px;
+    }
+
+    .customization-header h3 {
+        margin: 0;
+        color: #333;
+        font-size: 1.5rem;
+    }
+
+    .close-customization {
+        background: none;
+        border: none;
+        font-size: 2rem;
+        cursor: pointer;
+        color: #666;
+        width: 40px;
+        height: 40px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+    }
+
+    .close-customization:hover {
+        color: #333;
+    }
+
+    /* Asegurar que los paneles laterales tengan z-index menor */
+    .side-panel {
+        z-index: 2000; /* Menor que el modal */
+    }
+
+    .panel-overlay {
+        z-index: 1999; /* Menor que los paneles */
+    }
+
+    .header-buttons {
+        z-index: 1000; /* Menor que los paneles */
+    }
+
+    /* Opciones de personalización - MEJORADO */
+    .option-group {
+        margin-bottom: 25px;
+        padding-bottom: 15px;
+        border-bottom: 1px solid #eee;
+    }
+
+    .option-group:last-child {
+        border-bottom: none;
+    }
+
+    .option-group h4 {
+        margin-bottom: 15px;
+        color: #333;
+        font-size: 1.1rem;
+        text-transform: capitalize;
+    }
+
+    .option-item {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 10px 0;
+        border-bottom: 1px solid #f5f5f5;
+    }
+
+    .option-item:last-child {
+        border-bottom: none;
+    }
+
+    .option-item label {
+        flex-grow: 1;
+        cursor: pointer;
+        display: flex;
+        align-items: center;
+        gap: 10px;
+    }
+
+    .option-item input[type="radio"] {
+        width: 18px;
+        height: 18px;
+    }
+
+    .option-price {
+        color: #28a745;
+        font-weight: bold;
+        min-width: 80px;
+        text-align: right;
+    }
+
+    /* Selector de cantidad - MEJORADO */
+    .quantity-selector {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 20px;
+        margin: 25px 0;
+        padding: 15px;
+        background: #f8f9fa;
+        border-radius: 8px;
+    }
+
+    .quantity-btn {
+        width: 35px;
+        height: 35px;
+        border: 2px solid #007bff;
+        background: white;
+        color: #007bff;
+        border-radius: 50%;
+        cursor: pointer;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 1.2rem;
+        font-weight: bold;
+        transition: all 0.3s ease;
+    }
+
+    .quantity-btn:hover {
+        background: #007bff;
+        color: white;
+    }
+
+    .quantity-display {
+        font-size: 1.3rem;
+        font-weight: bold;
+        min-width: 40px;
+        text-align: center;
+        color: #333;
+    }
+
+    /* Total del modal - MEJORADO */
+    .modal-total {
+        background: #e9ecef;
+        padding: 15px;
+        border-radius: 8px;
+        margin: 20px 0;
+        text-align: center;
+    }
+
+    .modal-total h4 {
+        margin: 0;
+        color: #333;
+        font-size: 1.3rem;
+    }
+
+    .add-to-cart-btn {
+        width: 100%;
+        padding: 15px;
+        background: #28a745;
+        color: white;
+        border: none;
+        border-radius: 8px;
+        font-size: 1.1rem;
+        font-weight: bold;
+        cursor: pointer;
+        transition: background 0.3s ease;
+        margin-top: 10px;
+    }
+
+    .add-to-cart-btn:hover {
+        background: #218838;
+        transform: translateY(-2px);
+        box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+    }
+
+    /* Items en el carrito */
+    .cart-item {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 10px 0;
+        border-bottom: 1px solid #eee;
+    }
+
+    .cart-item-info h4 {
+        margin: 0 0 5px 0;
+        color: #333;
+    }
+
+    .cart-item-info p {
+        margin: 0;
+        color: #666;
+        font-size: 0.9rem;
+    }
+
+    .cart-item-price {
+        font-weight: bold;
+        color: #333;
+    }
+
+    .cart-total {
+        margin-top: 20px;
+        padding-top: 20px;
+        border-top: 2px solid #333;
+        text-align: right;
+        font-size: 1.2rem;
+        font-weight: bold;
+    }
+
+    .empty-cart {
+        text-align: center;
+        color: #666;
+        font-style: italic;
+    }
+
+    @media (max-width: 768px) {
+        .side-panel {
+            width: 100vw;
+            right: -100vw;
+        }
+        
+        .header-buttons {
+            padding: 0 10px;
+        }
+        
+        .header-btn {
+            padding: 8px 15px;
+            font-size: 0.9rem;
+        }
+    }
+
+    </style>
+
+</head>
+<body>
+    <header>
+        <div class="header-buttons">
+            <a href="#" class="header-btn" onclick="togglePanel('login-panel')">Iniciar Sesión</a>
+            <a href="#" class="header-btn" onclick="togglePanel('cart-panel')">
+                <span class="cart-icon">🛒</span>Carrito
+            </a>
+        </div>
+
+        <h1>Menú de Bocatto</h1>
+        <nav>
+            <a href="home.html">Inicio</a>
+            <a href="contacto.html">Contacto</a>
+            <a href="ubicacion.html">Ubicación</a>
+            <a href="equipo.html">Equipo</a>
+            <a href="admin.html">Admin</a>
+        </nav>
+    </header>
+
+    <div class="menu-section">
+        <h2>Nuestros Sandwiches</h2>
+        <div class="menu-item">
+            <div>
+                <h3>Sandwich de Pollo</h3>
+                <p>Delicioso sandwich de pollo a la parrilla con vegetales frescos.</p>
+            </div>
+            <div class="price">$4.500</div>
+        </div>
+        <div class="menu-item">
+            <div>
+                <h3>Sandwich Vegetariano</h3>
+                <p>Una mezcla de vegetales asados y hummus en pan integral.</p>
+            </div>
+            <div class="price">$3.800</div>
+        </div>
+    </div>
+
+    <div id="login-panel" class="side-panel">
+         <div class="panel-content">
+            <button class="close-btn" onclick="togglePanel('login-panel')">x</button>
+            <h3>Iniciar Sesión</h3>
+            <form>
+                <input type="email" placeholder="Correo Electrónico" required>
+                <input type="password" placeholder="Contraseña" required>
+                <button type="submit">Entrar</button>
+             </form>
+        </div>
+    </div>
+
+    <div id="cart-panel" class="side-panel">
+        <div class="panel-content">
+            <button class="close-btn" onclick="togglePanel('cart-panel')">x</button>
+            <h3>Tu Carrito</h3>
+            <div class="cart-items">
+                <p>Productos agregados apareceran aquí.</p>
+            </div>
+         </div>
+    </div>
+
+    <div id="customization-modal" class="customization-modal">
+        <div class="customization-content">
+            <div class="customization-header">
+                <h3 id="modal-title">Personalizar Producto</h3>
+                <button class="close-customization" onclick="closeCustomization()">×</button>
+            </div>
+            
+            <div id="customization-options">
+                <!-- Las opciones se cargan dinámicamente -->
+            </div>
+            
+            <div class="quantity-selector">
+                <button class="quantity-btn" onclick="changeQuantity(-1)">-</button>
+                <span class="quantity-display" id="quantity">1</span>
+                <button class="quantity-btn" onclick="changeQuantity(1)">+</button>
+            </div>
+            
+            <div class="modal-total">
+                <h4>Total: $<span id="modal-total-price">0</span></h4>
+            </div>
+            
+            <button class="add-to-cart-btn" onclick="addToCart()">Agregar al Carrito</button>
+        </div>
+    </div>
+
+    <div class="panel-overlay"></div>
+
+    <script src="panel-script.js"></script>
+</body>
+</html>

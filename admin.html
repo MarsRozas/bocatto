@@ -1,0 +1,620 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bocatto - Admin</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f4f4f4;
+            color: #333;
+            min-height: 100vh;
+        }
+
+        /* Página de Login */
+        .login-page {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        }
+
+        .back-arrow {
+            position: absolute;
+            top: 20px;
+            left: 20px;
+            background: rgba(255, 255, 255, 0.2);
+            color: white;
+            text-decoration: none;
+            padding: 12px 15px;
+            border-radius: 50%;
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            transition: all 0.3s ease;
+            font-size: 1.2rem;
+            width: 50px;
+            height: 50px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .login-container {
+            background: white;
+            padding: 40px;
+            border-radius: 10px;
+            box-shadow: 0 15px 35px rgba(0,0,0,0.1);
+            width: 100%;
+            max-width: 400px;
+        }
+
+        .login-container h2 {
+            text-align: center;
+            margin-bottom: 30px;
+            color: #333;
+            font-size: 2rem;
+        }
+
+        .login-form .form-group {
+            margin-bottom: 20px;
+        }
+
+        .login-form label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: bold;
+            color: #333;
+        }
+
+        .login-form input {
+            width: 100%;
+            padding: 12px;
+            border: 2px solid #ddd;
+            border-radius: 5px;
+            font-size: 1rem;
+            transition: border-color 0.3s ease;
+        }
+
+        .login-form input:focus {
+            outline: none;
+            border-color: #007bff;
+        }
+
+        .login-btn {
+            width: 100%;
+            padding: 15px;
+            background: #28a745;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            font-size: 1.1rem;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .login-btn:hover {
+            background: #218838;
+            transform: translateY(-2px);
+        }
+
+        .admin-panel {
+            display: none;
+        }
+
+        .admin-header {
+            background: #2c3e50;
+            color: white;
+            padding: 15px 0;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+
+        .admin-nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        .admin-nav h1 {
+            font-size: 1.5rem;
+        }
+
+        .admin-user {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .logout-btn {
+            padding: 8px 15px;
+            background: #e74c3c;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-weight: bold;
+        }
+
+        .logout-btn:hover {
+            background: #c0392b;
+        }
+
+        .admin-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 30px 20px;
+        }
+
+        .admin-section {
+            background: white;
+            border-radius: 10px;
+            padding: 25px;
+            margin-bottom: 30px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+
+        .admin-section h2 {
+            margin-bottom: 20px;
+            color: #2c3e50;
+            border-bottom: 2px solid #3498db;
+            padding-bottom: 10px;
+        }
+
+        .table-container {
+            overflow-x: auto;
+        }
+
+        .data-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 15px;
+        }
+
+        .data-table th,
+        .data-table td {
+            padding: 12px;
+            text-align: left;
+            border-bottom: 1px solid #ddd;
+        }
+
+        .data-table th {
+            background: #f8f9fa;
+            font-weight: bold;
+            color: #2c3e50;
+        }
+
+        .data-table tr:hover {
+            background: #f8f9fa;
+        }
+
+        .status-pending {
+            background: #fff3cd;
+            color: #856404;
+            padding: 4px 8px;
+            border-radius: 4px;
+            font-size: 0.9rem;
+        }
+
+        .status-completed {
+            background: #d4edda;
+            color: #155724;
+            padding: 4px 8px;
+            border-radius: 4px;
+            font-size: 0.9rem;
+        }
+
+        .status-preparing {
+            background: #cce7ff;
+            color: #004085;
+            padding: 4px 8px;
+            border-radius: 4px;
+            font-size: 0.9rem;
+        }
+
+        .btn {
+            padding: 6px 12px;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 0.9rem;
+            margin: 2px;
+        }
+
+        .btn-edit {
+            background: #3498db;
+            color: white;
+        }
+
+        .btn-delete {
+            background: #e74c3c;
+            color: white;
+        }
+
+        .btn-complete {
+            background: #28a745;
+            color: white;
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+
+        .stat-card {
+            background: white;
+            padding: 25px;
+            border-radius: 10px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            text-align: center;
+            border-left: 4px solid #3498db;
+        }
+
+        .stat-card h3 {
+            color: #7f8c8d;
+            font-size: 0.9rem;
+            margin-bottom: 10px;
+            text-transform: uppercase;
+        }
+
+        .stat-number {
+            font-size: 2.5rem;
+            font-weight: bold;
+            color: #2c3e50;
+        }
+
+        .stat-card.orders {
+            border-left-color: #3498db;
+        }
+
+        .stat-card.revenue {
+            border-left-color: #27ae60;
+        }
+
+        .stat-card.pending {
+            border-left-color: #f39c12;
+        }
+
+        .stat-card.deliveries {
+            border-left-color: #9b59b6;
+        }
+
+        .form-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+            margin-top: 20px;
+        }
+
+        .form-group {
+            margin-bottom: 15px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 5px;
+            font-weight: bold;
+            color: #333;
+        }
+
+        .form-group input,
+        .form-group select,
+        .form-group textarea {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            font-size: 1rem;
+        }
+
+        .form-group textarea {
+            height: 100px;
+            resize: vertical;
+        }
+
+        .submit-section {
+            grid-column: 1 / -1;
+            text-align: right;
+        }
+
+        .submit-btn {
+            padding: 12px 30px;
+            background: #3498db;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-weight: bold;
+        }
+
+        .submit-btn:hover {
+            background: #2980b9;
+        }
+
+        @media (max-width: 768px) {
+            .form-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .admin-nav {
+                flex-direction: column;
+                gap: 15px;
+            }
+            
+            .stats-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .login-container {
+                margin: 20px;
+                padding: 30px 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div id="login-page" class="login-page">
+        <a href="home.html" class="back-arrow" title="Volver a Inicio">←</a>
+        <div class="login-container">
+            <h2>Acceso Administrativo</h2>
+            <form class="login-form" id="admin-login-form">
+                <div class="form-group">
+                    <label for="admin-user">Usuario:</label>
+                    <input type="text" id="admin-user" name="username" placeholder="Ingresa tu usuario" required>
+                </div>
+                <div class="form-group">
+                    <label for="admin-password">Contraseña:</label>
+                    <input type="password" id="admin-password" name="password" placeholder="Ingresa tu contraseña" required>
+                </div>
+                <button type="submit" class="login-btn">Ingresar al Panel</button>
+            </form>
+        </div>
+    </div>
+
+    <div id="admin-panel" class="admin-panel">
+        <header class="admin-header">
+            <nav class="admin-nav">
+                <h1>Panel de Administración - Bocatto</h1>
+                <div class="admin-user">
+                    <span>Bienvenido, Administrador</span>
+                    <button class="logout-btn" onclick="logout()">Cerrar Sesión</button>
+                </div>
+            </nav>
+        </header>
+
+        <main class="admin-content">
+            <div class="stats-grid">
+                <div class="stat-card orders">
+                    <h3>Pedidos Hoy</h3>
+                    <div class="stat-number">24</div>
+                </div>
+                <div class="stat-card revenue">
+                    <h3>Ingresos Hoy</h3>
+                    <div class="stat-number">$108,500</div>
+                </div>
+                <div class="stat-card pending">
+                    <h3>Pedidos Pendientes</h3>
+                    <div class="stat-number">8</div>
+                </div>
+                <div class="stat-card deliveries">
+                    <h3>Deliveries Activos</h3>
+                    <div class="stat-number">5</div>
+                </div>
+            </div>
+
+            <section class="admin-section">
+                <h2>Gestión de Pedidos</h2>
+                <div class="table-container">
+                    <table class="data-table">
+                        <thead>
+                            <tr>
+                                <th>ID Pedido</th>
+                                <th>Cliente</th>
+                                <th>Productos</th>
+                                <th>Total</th>
+                                <th>Estado</th>
+                                <th>Acciones</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>#00125</td>
+                                <td>María González</td>
+                                <td>Sandwich Pollo x2, Coca-Cola</td>
+                                <td>$9,800</td>
+                                <td><span class="status-pending">Pendiente</span></td>
+                                <td>
+                                    <button class="btn btn-complete">Completar</button>
+                                    <button class="btn btn-edit">Editar</button>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td>#00124</td>
+                                <td>Carlos López</td>
+                                <td>Sandwich Vegetariano, Agua</td>
+                                <td>$4,300</td>
+                                <td><span class="status-preparing">En Preparación</span></td>
+                                <td>
+                                    <button class="btn btn-complete">Completar</button>
+                                    <button class="btn btn-edit">Editar</button>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td>#00123</td>
+                                <td>Ana Martínez</td>
+                                <td>Sandwich Pollo x3, Papas Fritas</td>
+                                <td>$15,200</td>
+                                <td><span class="status-completed">Completado</span></td>
+                                <td>
+                                    <button class="btn btn-edit">Ver</button>
+                                    <button class="btn btn-delete">Eliminar</button>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+
+            <section class="admin-section">
+                <h2>Gestión de Deliveries</h2>
+                <div class="table-container">
+                    <table class="data-table">
+                        <thead>
+                            <tr>
+                                <th>ID Delivery</th>
+                                <th>Repartidor</th>
+                                <th>Dirección</th>
+                                <th>Pedido</th>
+                                <th>Estado</th>
+                                <th>Acciones</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>#D005</td>
+                                <td>Juan Pérez</td>
+                                <td>Av. Principal #123</td>
+                                <td>#00125</td>
+                                <td><span class="status-pending">En Camino</span></td>
+                                <td>
+                                    <button class="btn btn-complete">Entregado</button>
+                                    <button class="btn btn-edit">Ruta</button>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td>#D004</td>
+                                <td>Laura García</td>
+                                <td>Calle Secundaria #456</td>
+                                <td>#00124</td>
+                                <td><span class="status-preparing">Recogiendo</span></td>
+                                <td>
+                                    <button class="btn btn-complete">En Camino</button>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+
+            <section class="admin-section">
+                <h2>Gestión de Recursos</h2>
+                <div class="form-grid">
+                    <div>
+                        <h3>Agregar Nuevo Producto</h3>
+                        <form>
+                            <div class="form-group">
+                                <label>Nombre del Producto:</label>
+                                <input type="text" placeholder="Ej: Sandwich de Jamón">
+                            </div>
+                            <div class="form-group">
+                                <label>Precio:</label>
+                                <input type="number" placeholder="$">
+                            </div>
+                            <div class="form-group">
+                                <label>Categoría:</label>
+                                <select>
+                                    <option>Sandwiches</option>
+                                    <option>Bebidas</option>
+                                    <option>Acompañamientos</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label>Descripción:</label>
+                                <textarea placeholder="Descripción del producto"></textarea>
+                            </div>
+                            <div class="submit-section">
+                                <button type="submit" class="submit-btn">Agregar Producto</button>
+                            </div>
+                        </form>
+                    </div>
+                    
+                    <div>
+                        <h3>Gestión de Inventario</h3>
+                        <div class="table-container">
+                            <table class="data-table">
+                                <thead>
+                                    <tr>
+                                        <th>Producto</th>
+                                        <th>Stock</th>
+                                        <th>Estado</th>
+                                        <th>Acciones</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td>Pan Blanco</td>
+                                        <td>45 unidades</td>
+                                        <td><span style="color: #27ae60;">Disponible</span></td>
+                                        <td><button class="btn btn-edit">Actualizar</button></td>
+                                    </tr>
+                                    <tr>
+                                        <td>Pollo</td>
+                                        <td>8 unidades</td>
+                                        <td><span style="color: #e74c3c;">Bajo Stock</span></td>
+                                        <td><button class="btn btn-edit">Reponer</button></td>
+                                    </tr>
+                                    <tr>
+                                        <td>Queso Cheddar</td>
+                                        <td>22 unidades</td>
+                                        <td><span style="color: #27ae60;">Disponible</span></td>
+                                        <td><button class="btn btn-edit">Actualizar</button></td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <script>
+        document.getElementById('admin-login-form').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const username = document.getElementById('admin-user').value;
+            const password = document.getElementById('admin-password').value;
+            
+
+            if (username && password) {
+                document.getElementById('login-page').style.display = 'none';
+                document.getElementById('admin-panel').style.display = 'block';
+            }
+        });
+
+
+        function logout() {
+            document.getElementById('login-page').style.display = 'flex';
+            document.getElementById('admin-panel').style.display = 'none';
+            document.getElementById('admin-login-form').reset();
+        }
+
+        document.addEventListener('click', function(e) {
+            if (e.target.classList.contains('btn-complete')) {
+                e.target.textContent = 'Completado';
+                e.target.disabled = true;
+                e.target.style.background = '#6c757d';
+                alert('Pedido marcado como completado');
+            }
+            
+            if (e.target.classList.contains('btn-delete')) {
+                if (confirm('¿Estás seguro de eliminar este registro?')) {
+                    e.target.closest('tr').remove();
+                }
+            }
+        });
+    </script>
+</body>
+</html>

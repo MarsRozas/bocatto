@@ -1,0 +1,321 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bocatto - Home</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        .hero {
+            height: 100vh;
+            background: linear-gradient(rgba(0,0,0,0.5), rgba(0,0,0,0.5)), 
+                        url('https://cdn.discordapp.com/attachments/805320546346336281/1424847840223694929/ChatGPT_Image_6_oct_2025_04_56_27_p.m..png?ex=68e57075&is=68e41ef5&hm=1131d2d8e844f81dbd2f185ecfd11493d465a7693ba548e835895ef7753284c4&');
+            background-size: cover;
+            background-position: center;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            color: white;
+            padding: 0 20px;
+        }
+
+        .hero-content {
+            max-width: 800px;
+        }
+
+        .hero-content h1 {
+            font-size: 4rem;
+            margin-bottom: 1.5rem;
+            font-weight: 800;
+        }
+
+        .hero-content p {
+            font-size: 1.3rem;
+            margin-bottom: 2.5rem;
+            line-height: 1.6;
+        }
+
+        .cta-buttons {
+            display: flex;
+            gap: 20px;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            padding: 15px 35px;
+            border: none;
+            border-radius: 5px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-decoration: none;
+        }
+
+        .btn-primary {
+            background: #d4af37;
+            color: white;
+        }
+
+        .btn-secondary {
+            background: transparent;
+            color: white;
+            border: 2px solid white;
+        }
+
+        .btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 20px rgba(0,0,0,0.2);
+        }
+
+    .header-buttons {
+        position: absolute;
+        top: 20px;
+        width: 100%;
+        display: flex;
+        justify-content: space-between;
+        padding: 0 20px;
+        z-index: 100;
+    }
+
+    .header-btn {
+        padding: 10px 20px;
+        background: rgba(255, 255, 255, 0.2);
+        color: white;
+        text-decoration: none;
+        border-radius: 5px;
+        border: 1px solid rgba(255, 255, 255, 0.3);
+        transition: all 0.3s ease;
+        backdrop-filter: blur(10px);
+        font-weight: bold;
+    }
+
+    .header-btn:hover {
+        background: rgba(255, 255, 255, 0.3);
+        transform: translateY(-2px);
+    }
+
+    /* Paneles laterales */
+    .side-panel {
+        position: fixed;
+        top: 0;
+        right: -400px;
+        width: 400px;
+        height: 100vh;
+        background: white;
+        box-shadow: -5px 0 15px rgba(0,0,0,0.1);
+        transition: right 0.3s ease;
+        z-index: 1000;
+    }
+
+    .side-panel.active {
+        right: 0;
+    }
+
+    .panel-content {
+        padding: 40px 30px;
+        position: relative;
+    }
+
+    .close-btn {
+        position: absolute;
+        top: 15px;
+        right: 20px;
+        background: none;
+        border: none;
+        font-size: 2rem;
+        cursor: pointer;
+        color: #666;
+    }
+
+    .panel-overlay {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background: rgba(0,0,0,0.5);
+        opacity: 0;
+        visibility: hidden;
+        transition: all 0.3s ease;
+        z-index: 999;
+    }
+
+    .panel-overlay.active {
+        opacity: 1;
+        visibility: visible;
+    }
+
+    /* Estilos para formularios en paneles */
+    .side-panel input {
+        width: 100%;
+        padding: 12px;
+        margin: 10px 0;
+        border: 1px solid #ddd;
+        border-radius: 5px;
+        font-size: 1rem;
+    }
+
+    .side-panel button[type="submit"] {
+        width: 100%;
+        padding: 12px;
+        background: #333;
+        color: white;
+        border: none;
+        border-radius: 5px;
+        cursor: pointer;
+        font-size: 1rem;
+        margin-top: 10px;
+    }
+
+    .side-panel button[type="submit"]:hover {
+        background: #555;
+    }
+
+    .side-panel h3 {
+        margin-bottom: 20px;
+        color: #333;
+    }
+
+    .cart-items {
+        min-height: 200px;
+    }
+
+    .footer {
+        background: #333;
+        color: white;
+        padding: 40px 20px;
+        text-align: center;
+    }
+
+    .footer-content {
+        max-width: 1200px;
+        margin: 0 auto;
+    }
+
+    .footer-links {
+        display: flex;
+        justify-content: center;
+        gap: 30px;
+        margin: 20px 0;
+        flex-wrap: wrap;
+    }
+
+    .footer-links a {
+        color: #ccc;
+        text-decoration: none;
+        transition: color 0.3s ease;
+    }
+
+    .footer-links a:hover {
+        color: white;
+    }
+
+    .footer-bottom {
+        margin-top: 30px;
+        padding-top: 20px;
+        border-top: 1px solid #555;
+        color: #999
+    }
+
+    @media (max-width: 768px) {
+        .hero-content h1 {
+            font-size: 2.8rem;
+        }
+            
+        .hero-content p {
+            font-size: 1.1rem;
+        }
+            
+        .cta-buttons {
+            flex-direction: column;
+            align-items: center;
+        }
+            
+        .btn {
+            width: 200px;
+        }
+
+        .header-buttons{
+            padding: 0 10px;
+        }
+
+        .header-btn{
+            padding: 8px 15px;
+            font-size: 0.9rem;
+        }
+
+        .side-panel {
+            width: 100vw;
+            right: -100vw;
+        }
+    }
+    </style>
+
+</head>
+<body>
+    <section class="hero">
+        <div class="header-buttons">
+            <a href="#" class="header-btn" onclick="togglePanel('login-panel')">Iniciar Sesión</a>
+            <a href="#" class="header-btn" onclick="togglePanel('cart-panel')">
+                <span class="cart-icon">🛒</span>Carrito
+            </a>
+        </div>
+
+        <div id="login-panel" class="side-panel">
+            <div class="panel-content">
+                <button class="close-btn" onclick="togglePanel('login-panel')">x</button>
+                <h3>Iniciar Sesión</h3>
+                <form>
+                    <input type="email" placeholder="Correo Electrónico" required>
+                    <input type="password" placeholder="Contraseña" required>
+                    <button type="submit">Entrar</button>
+                </form>
+            </div>
+        </div>
+
+        <div id="cart-panel" class="side-panel">
+            <div class="panel-content">
+                <button class="close-btn" onclick="togglePanel('cart-panel')">x</button>
+                <h3>Tu Carrito</h3>
+                <div class="cart-items">
+                    <p>Productos agregados apareceran aquí.</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="hero-content">
+            <h1>Sandwicheria Bocatto</h1>
+            <p>Deliciosos y saludables sandwiches de baguettes y panini.</p>
+            <div class="cta-buttons">
+                <a href="menu2.html?filter=especiales" class="btn btn-primary">Ver Destacados</a>
+                <a href="menu2.html" class="btn btn-secondary">Ver Menú</a>
+            </div>
+        </div>
+    </section>
+
+    <footer class="footer">
+        <div class="footer-content">
+            <div class="footer-links">
+                <a href="contacto.html">Contacto</a>
+                <a href="ubicacion.html">Ubicación</a>
+                <a href="equipo.html">Equipo</a>
+                <a href="admin.html">Admin</a>
+            </div>
+            <div class="footer-bottom">
+                &copy; 2025 Sandwicheria Bocatto. Todos los derechos reservados.
+            </div>
+        </div>
+    </footer>
+
+    <script src="panel-script.js"></script>
+
+</body>
+</html>

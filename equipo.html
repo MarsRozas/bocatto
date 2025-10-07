@@ -1,0 +1,533 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bocatto - Nuestro Equipo</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f4f4f4;
+            color: #333;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        header {
+            background-color: #333;
+            color: white;
+            padding: 20px 0;
+            text-align: center;
+            position: relative;
+        }
+
+        header h1 {
+            margin-bottom: 10px;
+        }
+
+        nav a {
+            color: white;
+            margin: 0 15px;
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        nav a:hover {
+            text-decoration: underline;
+        }
+
+        /* Botones header */
+        .header-buttons {
+            position: absolute;
+            top: 20px;
+            width: 100%;
+            display: flex;
+            justify-content: space-between;
+            padding: 0 20px;
+        }
+
+        .header-btn {
+            padding: 10px 20px;
+            background: rgba(255, 255, 255, 0.2);
+            color: white;
+            text-decoration: none;
+            border-radius: 5px;
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            transition: all 0.3s ease;
+            backdrop-filter: blur(10px);
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        .header-btn:hover {
+            background: rgba(255, 255, 255, 0.3);
+            transform: translateY(-2px);
+        }
+
+        /* Sección del equipo */
+        .team-section {
+            padding: 40px 20px;
+            max-width: 1200px;
+            margin: 0 auto;
+            flex: 1;
+        }
+
+        .team-section h2 {
+            text-align: center;
+            margin-bottom: 40px;
+            font-size: 2.5rem;
+            color: #333;
+        }
+
+        .team-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 50px;
+            align-items: center;
+        }
+
+        .team-image {
+            width: 100%;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+        }
+
+        .team-info {
+            background: white;
+            padding: 40px;
+            border-radius: 15px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+        }
+
+        .team-info h3 {
+            margin-bottom: 20px;
+            color: #333;
+            font-size: 1.8rem;
+            border-bottom: 3px solid #28a745;
+            padding-bottom: 10px;
+        }
+
+        .team-description {
+            line-height: 1.8;
+            margin-bottom: 25px;
+            font-size: 1.1rem;
+            color: #555;
+        }
+
+        .team-values {
+            background: #f8f9fa;
+            padding: 25px;
+            border-radius: 10px;
+            border-left: 4px solid #28a745;
+        }
+
+        .team-values h4 {
+            margin-bottom: 15px;
+            color: #333;
+        }
+
+        .team-values ul {
+            list-style: none;
+            padding: 0;
+        }
+
+        .team-values li {
+            padding: 8px 0;
+            padding-left: 25px;
+            position: relative;
+        }
+
+        .team-values li:before {
+            content: "✓";
+            position: absolute;
+            left: 0;
+            color: #28a745;
+            font-weight: bold;
+        }
+
+        .team-members {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+            margin-top: 50px;
+        }
+
+        .member-card {
+            background: white;
+            border-radius: 10px;
+            padding: 25px;
+            text-align: center;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            transition: transform 0.3s ease;
+        }
+
+        .member-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .member-icon {
+            font-size: 3rem;
+            margin-bottom: 15px;
+            color: #333;
+        }
+
+        .member-card h4 {
+            margin-bottom: 10px;
+            color: #333;
+            font-size: 1.3rem;
+        }
+
+        .member-role {
+            color: #28a745;
+            font-weight: bold;
+            margin-bottom: 15px;
+        }
+
+        .member-description {
+            color: #666;
+            line-height: 1.6;
+        }
+
+        .footer {
+            background: #333;
+            color: white;
+            padding: 40px 20px;
+            margin-top: auto;
+        }
+
+        .footer-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            text-align: center;
+        }
+
+        .footer-links {
+            display: flex;
+            justify-content: center;
+            gap: 30px;
+            margin: 20px 0;
+            flex-wrap: wrap;
+        }
+
+        .footer-links a {
+            color: #ccc;
+            text-decoration: none;
+            transition: color 0.3s ease;
+        }
+
+        .footer-links a:hover {
+            color: white;
+        }
+
+        .footer-bottom {
+            margin-top: 30px;
+            padding-top: 20px;
+            border-top: 1px solid #555;
+            color: #999;
+        }
+
+        .side-panel {
+            position: fixed;
+            top: 0;
+            right: -400px;
+            width: 400px;
+            height: 100vh;
+            background: white;
+            box-shadow: -5px 0 15px rgba(0,0,0,0.1);
+            transition: right 0.3s ease;
+            z-index: 1000;
+        }
+
+        .side-panel.active {
+            right: 0;
+        }
+
+        .panel-content {
+            padding: 40px 30px;
+            position: relative;
+            height: 100%;
+        }
+
+        .close-btn {
+            position: absolute;
+            top: 15px;
+            right: 20px;
+            background: none;
+            border: none;
+            font-size: 2rem;
+            cursor: pointer;
+            color: #666;
+            width: 40px;
+            height: 40px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .close-btn:hover {
+            color: #333;
+        }
+
+        .panel-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.5);
+            opacity: 0;
+            visibility: hidden;
+            transition: all 0.3s ease;
+            z-index: 999;
+        }
+
+        .panel-overlay.active {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        .side-panel input {
+            width: 100%;
+            padding: 12px;
+            margin: 10px 0;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            font-size: 1rem;
+        }
+
+        .side-panel button[type="submit"] {
+            width: 100%;
+            padding: 12px;
+            background: #333;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 1rem;
+            margin-top: 10px;
+        }
+
+        .side-panel button[type="submit"]:hover {
+            background: #555;
+        }
+
+        .side-panel h3 {
+            margin-bottom: 20px;
+            color: #333;
+            text-align: center;
+        }
+
+        .cart-items {
+            min-height: 200px;
+        }
+
+        .empty-cart {
+            text-align: center;
+            color: #666;
+            font-style: italic;
+            padding: 20px;
+        }
+
+        @media (max-width: 768px) {
+            .header-buttons {
+                padding: 0 10px;
+            }
+            
+            .header-btn {
+                padding: 8px 15px;
+                font-size: 0.9rem;
+            }
+
+            .team-content {
+                grid-template-columns: 1fr;
+                gap: 30px;
+            }
+
+            .team-info {
+                padding: 25px;
+            }
+
+            .team-members {
+                grid-template-columns: 1fr;
+            }
+
+            .side-panel {
+                width: 100vw;
+                right: -100vw;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="header-buttons">
+            <a href="#" class="header-btn login-btn" onclick="togglePanel('login-panel')">Iniciar Sesión</a>
+            <a href="#" class="header-btn cart-btn" onclick="togglePanel('cart-panel')">🛒 Carrito</a>
+        </div>
+        <h1>Bocatto - Nuestro Equipo</h1>
+        <nav>
+            <a href="home.html">Inicio</a>
+            <a href="menu2.html">Menú</a>
+            <a href="contacto.html">Contacto</a>
+            <a href="ubicacion.html">Ubicación</a>
+            <a href="admin.html">Admin</a>
+        </nav>
+    </header>
+
+    <section class="team-section">
+        <h2>Conoce a Nuestro Equipo</h2>
+        
+        <div class="team-content">
+            <div class="team-image-container">
+                <img src="https://cdn.discordapp.com/attachments/805320546346336281/1424926393984090112/image.png?ex=68e5b99e&is=68e4681e&hm=71a056c3539a20c3535d33e9b84c89c35589da49f36125617fd104a222a5f8d7&" 
+                     alt="Equipo de Bocatto" class="team-image">
+            </div>
+            
+            <div class="team-info">
+                <h3>El Corazón de Bocatto</h3>
+                <p class="team-description">
+                    En Bocatto, no solo servimos sandwiches excepcionales, creamos experiencias memorables. 
+                    Nuestro equipo está compuesto por apasionados de la gastronomía que dedican su talento 
+                    y energía para brindarte los mejores sabores en cada bocado.
+                </p>
+                <p class="team-description">
+                    Desde nuestros chefs creativos hasta nuestro personal de atención, cada miembro del equipo 
+                    comparte un compromiso inquebrantable con la calidad, la frescura y el servicio excepcional 
+                    que nos caracteriza.
+                </p>
+                
+                <div class="team-values">
+                    <h4>Nuestros Valores</h4>
+                    <ul>
+                        <li>Calidad premium en cada ingrediente</li>
+                        <li>Servicio con pasión y dedicación</li>
+                        <li>Innovación constante en nuestros sabores</li>
+                        <li>Compromiso con la satisfacción del cliente</li>
+                        <li>Trabajo en equipo y apoyo mutuo</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <div class="team-members">
+            <div class="member-card">
+                <div class="member-icon">👨‍🍳</div>
+                <h4>Matias Abarca</h4>
+                <div class="member-role">Chef Ejecutivo</div>
+                <p class="member-description">
+                    Con más de 10 años de experiencia en gastronomía, Matias lidera nuestra cocina 
+                    con creatividad y pasión por los sabores auténticos.
+                </p>
+            </div>
+            
+            <div class="member-card">
+                <div class="member-icon">👩‍💼</div>
+                <h4>Marcelo Rozas</h4>
+                <div class="member-role">Gerente General</div>
+                <p class="member-description">
+                    Marcelo asegura que cada visita a Bocatto sea excepcional, supervisando operaciones 
+                    y manteniendo nuestros altos estándares de servicio.
+                </p>
+            </div>
+            
+            <div class="member-card">
+                <div class="member-icon">👨‍💻</div>
+                <h4>Fernando Pavez</h4>
+                <div class="member-role">Especialista en Calidad</div>
+                <p class="member-description">
+                    Fernando garantiza que cada ingrediente cumpla con nuestros rigurosos estándares 
+                    de frescura y calidad antes de llegar a tu sandwich.
+                </p>
+            </div>
+            
+            <div class="member-card">
+                <div class="member-icon">🚴‍♂️</div>
+                <h4>Rocio Oses</h4>
+                <div class="member-role">Coordinadora de Deliveries</div>
+                <p class="member-description">
+                    Rocio y su equipo aseguran que tus pedidos lleguen frescos y a tiempo, 
+                    manteniendo la calidad Bocatto hasta tu puerta.
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <div id="login-panel" class="side-panel">
+        <div class="panel-content">
+            <button class="close-btn" onclick="togglePanel('login-panel')">×</button>
+            <h3>Iniciar Sesión</h3>
+            <form>
+                <input type="email" placeholder="Correo Electrónico" required>
+                <input type="password" placeholder="Contraseña" required>
+                <button type="submit">Entrar</button>
+            </form>
+        </div>
+    </div>
+
+    <div id="cart-panel" class="side-panel">
+        <div class="panel-content">
+            <button class="close-btn" onclick="togglePanel('cart-panel')">×</button>
+            <h3>Tu Carrito</h3>
+            <div class="cart-items">
+                <p class="empty-cart">El carrito está vacío</p>
+            </div>
+        </div>
+    </div>
+
+    <footer class="footer">
+        <div class="footer-content">
+            <div class="footer-links">
+                <a href="home.html">Inicio</a>
+                <a href="menu2.html">Menú</a>
+                <a href="contacto.html">Contacto</a>
+                <a href="ubicacion.html">Ubicación</a>
+                <a href="equipo.html">Equipo</a>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2025 Bocatto. Todos los derechos reservados.</p>
+            </div>
+        </div>
+    </footer>
+
+    <div class="panel-overlay"></div>
+
+    <script>
+        function togglePanel(panelId) {
+            const panel = document.getElementById(panelId);
+            const overlay = document.querySelector('.panel-overlay');
+            
+            document.querySelectorAll('.side-panel').forEach(otherPanel => {
+                if (otherPanel.id !== panelId) {
+                    otherPanel.classList.remove('active');
+                }
+            });
+            
+            panel.classList.toggle('active');
+            overlay.classList.toggle('active');
+        }
+
+        document.addEventListener('keydown', function(event) {
+            if (event.key === 'Escape') {
+                document.querySelectorAll('.side-panel').forEach(panel => {
+                    panel.classList.remove('active');
+                });
+                document.querySelector('.panel-overlay').classList.remove('active');
+            }
+        });
+
+        document.querySelector('.panel-overlay').addEventListener('click', function() {
+            document.querySelectorAll('.side-panel').forEach(panel => {
+                panel.classList.remove('active');
+            });
+            this.classList.remove('active');
+        });
+    </script>
+</body>
+</html>
